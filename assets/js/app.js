@@ -339,7 +339,7 @@ function trackSection(el, id) {
 function initVideoPropio(box) {
   $("#video-sec").hidden = false;
   box.classList.add("video-own");
-  box.innerHTML = `<video src="${esc(LK.VIDEO_SRC)}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Video micro-pitch de Lanek"></video>`;
+  box.innerHTML = `<video src="${esc(LK.VIDEO_SRC)}"${LK.VIDEO_POSTER ? ` poster="${esc(LK.VIDEO_POSTER)}"` : ""} autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Video micro-pitch de Lanek"></video>`;
   const v = $("video", box), done = new Set();
   let played = false;
   v.muted = true; // algunos navegadores exigen la propiedad, no solo el atributo, para el autoplay

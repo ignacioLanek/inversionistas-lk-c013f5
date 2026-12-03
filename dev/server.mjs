@@ -123,6 +123,12 @@ http.createServer((req, res) => {
   const cors = { "Access-Control-Allow-Origin": "*" };
   const f = path.join(root, p);
   if (!f.startsWith(root) || f.includes("/_nextjs") || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("404"); }
-  res.writeHead(200, { ...cors, "Content-Type": mime[path.extname(f)] || "application/octet-stream" });
+  const type = mime[path.extname(f)] || "application/octet-stream", size = fs.statSync(f).size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
+  if (m) { // pedidos por rango (videos): igual que GitHub Pages
+    const start = m[1] ? Number(m[1]) : size - Number(m[2]), end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+    res.writeHead(206, { ...cors, "Content-Type": type, "Accept-Ranges": "bytes", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1 });
+    return fs.createReadStream(f, { start, end }).pipe(res);
+  }
+  res.writeHead(200, { ...cors, "Content-Type": type, "Accept-Ranges": "bytes", "Content-Length": size });
   fs.createReadStream(f).pipe(res);
 }).listen(PORT, () => console.log(`http://localhost:${PORT}`));
