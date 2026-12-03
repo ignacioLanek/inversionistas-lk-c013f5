@@ -68,6 +68,8 @@ input:focus, textarea:focus { outline: 2px solid var(--blue); border-color: tran
 .hero-nb { position: absolute; left: clamp(4px, 2vw, 20px); bottom: 0; width: 48%; filter: drop-shadow(0 20px 40px rgba(11,27,58,.22)); }
 .hero-ph { position: absolute; left: 0; bottom: clamp(4px, 1vw, 10px); width: 14%; filter: drop-shadow(0 16px 32px rgba(11,27,58,.28)); }
 .videowrap { padding-top: 2rem; }
+.video.video-own { background: #000; aspect-ratio: 16 / 9; }
+.video.video-own video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .video { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: var(--ink-900); box-shadow: 0 20px 50px rgba(11,27,58,.18); margin-bottom: 2rem; }
 .video iframe, .video #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .unmute { position: absolute; left: 12px; bottom: 56px; z-index: 3; }

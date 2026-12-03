@@ -103,7 +103,7 @@ vm.runInContext(`db('diapositivas').getRange(2, 1, 3, 4).setValues([
   ['problematica', 3, 'problematica-03.svg', '']])`, sandbox);
 console.log("Backend simulado listo (setup() ejecutado).");
 
-const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
+const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".webp": "image/webp" };
 http.createServer((req, res) => {
   if (req.url.startsWith("/api")) {
     let body = "";

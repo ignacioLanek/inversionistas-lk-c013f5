@@ -335,8 +335,30 @@ function trackSection(el, id) {
 }
 
 /* ───────── Video YouTube (autoplay mudo + subtítulos) ───────── */
+/* Video propio: autoplay mudo en bucle (playsinline para iPhone). Registra el inicio y cuánto se vio en la primera vuelta. */
+function initVideoPropio(box) {
+  $("#video-sec").hidden = false;
+  box.classList.add("video-own");
+  box.innerHTML = `<video src="${esc(LK.VIDEO_SRC)}" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="Video micro-pitch de Lanek"></video>`;
+  const v = $("video", box), done = new Set();
+  let played = false;
+  v.muted = true; // algunos navegadores exigen la propiedad, no solo el atributo, para el autoplay
+  const tryPlay = () => v.play().catch(() => {});
+  tryPlay();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+  v.addEventListener("playing", () => { if (!played) { played = true; track("video_play"); } });
+  v.addEventListener("timeupdate", () => {
+    if (!v.duration) return;
+    const pct = (v.currentTime / v.duration) * 100;
+    [25, 50, 75].forEach((p) => { if (pct >= p && !done.has(p)) { done.add(p); track("video_progreso", { seccion: String(p) }); } });
+  });
+  let last = 0;
+  v.addEventListener("timeupdate", () => { if (v.currentTime < last && !done.has(100)) { done.add(100); track("video_progreso", { seccion: "100" }); } last = v.currentTime; }); // dio la vuelta = lo vio completo
+}
+
 function initVideo() {
   const box = $("#video");
+  if (LK.VIDEO_SRC) return initVideoPropio(box);
   if (!LK.YT_ID) return; // sin video aún: se muestra solo el hero
   $("#video-sec").hidden = false;
   box.innerHTML = '<div id="yt"></div><button id="unmute" class="btn unmute" hidden>🔊 Activar audio</button>';
